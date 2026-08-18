@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wodwes - Web Design & Development</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--js script -->
+    <script src="./script.js"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+
+    <script>
+        
+        tailwind.config = {
+            theme: {
+                extend: {
+                    keyframes: {
+                        wordSlider: {
+                            '0%, 27%':  { transform: 'translateY(-0%)' },
+                            '33%, 60%': { transform: 'translateY(-25%)' },
+                            '66%, 93%': { transform: 'translateY(-50%)' },
+                            '100%':     { transform: 'translateY(-75%)' },
+                        },
+                    },
+                    animation: {
+                        wordSlider: 'wordSlider 6s ease-out infinite',
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Inter', sans-serif; }
+
+        .nav-link { position: relative; }
+        .nav-link:hover { color: #f72568; }
+
+        .nav-toggle { cursor: pointer; }
+        .nav-toggle:hover { color: #f72568; }
+
+        .header-inner { position: relative; }
+
+        .mega-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            display: none;
+            z-index: 50;
+        }
+        .mega-panel.open { display: block; }
+
+        .icon-box { font-size: 20px; }
+
+        .menu-item {
+            display: inline-block;
+            transition: color .15s ease, transform .15s ease;
+        }
+        .menu-item:hover { color: #f72568; transform: translateX(2px); }
+
+        .menu-item-simple {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color .15s ease;
+        }
+        .menu-item-simple:hover { color: #f72568; }
+        .crown { font-size: 15px; opacity: .75; }
+
+        .nav-toggle.active { color: #f72568; }
+        .nav-toggle.active .chevron { transform: rotate(180deg); color: #f72568; }
+
+        /*  Word slider (hero)  */
+        .word-slider {
+            display: inline-block;
+            height: 1.3em;
+            overflow: hidden;
+            vertical-align: bottom;
+            -webkit-mask-image: linear-gradient(transparent, white 15%, white 85%, transparent);
+            mask-image: linear-gradient(transparent, white 15%, white 85%, transparent);
+        }
+        .word-slider__list {
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .word-slider__word {
+            display: block;
+            line-height: 1.3em;
+            text-align: left;
+        }
+
+       
+        .marquee-wrap {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, white 8%, white 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, white 8%, white 92%, transparent);
+        }
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: marqueeScroll 25s linear infinite;
+        }
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        .marquee-item {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 220px;
+            padding: 0 40px;
+            filter: grayscale(100%);
+            opacity: .7;
+            transition: filter .2s ease, opacity .2s ease;
+        }
+        .marquee-item:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .marquee-item img {
+            max-height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /*  Service cards (hover glow) */
+        .service-card {
+            position: relative;
+            transition: background .3s ease;
+        }
+        .service-card__inner {
+            position: relative;
+            z-index: 1;
+            border-radius: 12px;
+            padding: 8px;
+            transition: box-shadow .3s ease, transform .3s ease, background .3s ease;
+        }
+        .service-icon {
+            color: #f72568;
+            opacity: .85;
+        }
+        .service-card:hover .service-card__inner {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(247,37,104,0.18), 0 0 45px rgba(247,37,104,0.12);
+            transform: translateY(-4px);
+        }
+        .service-card:hover {
+            z-index: 2;
+        }
+
+        /*  (What you get section)  */
+        .offset-card {
+            height: 100%;
+        }
+        .offset-card__inner {
+            height: 100%;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 32px;
+            cursor: pointer;
+            transition: background .3s ease;
+        }
+        .offset-card__icon {
+            color: #252721;
+            opacity: .6;
+            transition: color .3s ease, opacity .3s ease;
+        }
+        .offset-card__title {
+            color: #252721;
+            transition: color .3s ease;
+        }
+        .offset-card__text {
+            color: #6b7280;
+            transition: color .3s ease;
+        }
+        .offset-card__inner:hover {
+            background: #1a1a1a;
+        }
+        .offset-card__inner:hover .offset-card__icon {
+            color: #f72568;
+            opacity: 1;
+        }
+        .offset-card__inner:hover .offset-card__title,
+        .offset-card__inner:hover .offset-card__text {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- TOP BAR  -->
+    <div class="bg-[#252721] text-white h-[41px]">
+        <div class="max-w-[1500px] mx-auto h-full flex items-center justify-center">
+
+            <div class="flex items-center gap-2 text-[15px]">
+                <a href="#" class="underline hover:text-[#f72568]">Get a Quote</a>
+                <span>today to claim $200 free credit.</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="hidden md:flex items-center ml-14 gap-3 text-[15px]">
+                <span class="text-[22px]">☎</span>
+                <span>+ 92 306 1070 678</span>
+            </div>
+
+            <!-- Email -->
+            <div class="hidden lg:flex items-center ml-14 gap-3 text-[15px]">
+                <span class="text-[23px]">✉</span>
+                <span>sales@wodwes.com</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!--  HEADER / NAVBAR  -->
+    <header class="bg-white h-[110px] relative z-40 border-b border-gray-100">
+        <div class="header-inner max-w-[1500px] mx-auto h-full px-6 flex items-center justify-between">
+
+            <!-- LOGO -->
+         <img class="w-36" src="./src/imgs/Wodwes_logo-f91da705.png" alt="wodwes">
+
+            <!-- NAVIGATION -->
+            <nav class="hidden lg:flex items-center h-full">
+                <ul id="nav-menu" class="flex items-center gap-[60px] text-[17px] font-semibold h-full">
+
+                    <li class="h-full flex items-center">
+                        <a href="#" class="nav-link text-[#f72568]">Home</a>
+                    </li>
+
+                    <!-- SERVICES -->
+                    <li class="h-full">
+                        <button class="nav-toggle flex items-center gap-1.5 h-full text-gray-800" data-menu="services">
+                            Services
+                            <svg class="w-4 h-4 chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+
+                        <div id="services-panel" class="mega-panel">
+                            <div class="max-w-[1500px] mx-auto px-6 py-10 grid grid-cols-4 gap-10">
+
+                                <div>
+                                    <p class="flex items-center gap-2 font-bold text-[17px] text-[#252721] mb-5">
+                                        <span class="icon-box">🛒</span> E-commerce Development
+                                    </p>
+                                    <ul class="space-y-4 text-[15px] text-gray-600 font-normal">
+                                        <li><a href="#" class="menu-item">Laravel E-commerce Development</a></li>
+                                        <li><a href="#" class="menu-item">PHP E-commerce Development</a></li>
+                                        <li><a href="#" class="menu-item">WordPress E-commerce Development</a></li>
+                                        <li><a href="#" class="menu-item">Shopify Development</a></li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="flex items-center gap-2 font-bold text-[17px] text-[#252721] mb-5">
+                                        <span class="icon-box">⚙️</span> Front-end Development
+                                    </p>
+                                    <ul class="space-y-4 text-[15px] text-gray-600 font-normal">
+                                        <li><a href="#" class="menu-item">React Development</a></li>
+                                        <li><a href="#" class="menu-item">Vue.js Development</a></li>
+                                        <li><a href="#" class="menu-item">Angular Development</a></li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="flex items-center gap-2 font-bold text-[17px] text-[#252721] mb-5">
+                                        <span class="icon-box">🖥️</span> Software Development
+                                    </p>
+                                    <ul class="space-y-4 text-[15px] text-gray-600 font-normal">
+                                        <li><a href="#" class="menu-item">PHP Software Development</a></li>
+                                        <li><a href="#" class="menu-item">CodeIgniter Development</a></li>
+                                        <li><a href="#" class="menu-item">Laravel Software Development</a></li>
+                                        <li><a href="#" class="menu-item">MERN Software Development</a></li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="flex items-center gap-2 font-bold text-[17px] text-[#252721] mb-5">
+                                        <span class="icon-box">🗂️</span> CMS Development
+                                    </p>
+                                    <ul class="space-y-4 text-[15px] text-gray-600 font-normal">
+                                        <li><a href="#" class="menu-item">WordPress Development</a></li>
+                                        <li><a href="#" class="menu-item">Magento Development</a></li>
+                                        <li><a href="#" class="menu-item">Drupal Development</a></li>
+                                        <li><a href="#" class="menu-item">BigCommerce Development</a></li>
+                                        <li><a href="#" class="menu-item">Joomla Development</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- INDUSTRIES -->
+                    <li class="h-full">
+                        <button class="nav-toggle flex items-center gap-1.5 h-full text-gray-800" data-menu="industries">
+                            Industries
+                            <svg class="w-4 h-4 chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+
+                        <div id="industries-panel" class="mega-panel">
+                            <div class="max-w-[1500px] mx-auto px-6 py-10 grid grid-cols-4 gap-10">
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Healthcare</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Travel</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Insurance</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Manufacturing</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Transportation and Logistics</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> EdTech</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Enterprise</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Media and Entertainment</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Telecom</a></li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- TECHNOLOGIES -->
+                    <li class="h-full">
+                        <button class="nav-toggle flex items-center gap-1.5 h-full text-gray-800" data-menu="technologies">
+                            Technologies
+                            <svg class="w-4 h-4 chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+
+                        <div id="technologies-panel" class="mega-panel">
+                            <div class="max-w-[1500px] mx-auto px-6 py-10 grid grid-cols-4 gap-10">
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> IOS Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Android Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Node Js Developers</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Blockchain Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> TypeScript Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> MEAN Stack Developers</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> MERN Stack Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Python Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Mobile Application Developers</a></li>
+                                </ul>
+
+                                <ul class="space-y-4 text-[16px] text-gray-700 font-medium">
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Wordpress Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> React Js Developers</a></li>
+                                    <li><a href="#" class="menu-item-simple"><span class="crown"><img class="w-4" src="./src/imgs/icon.png" alt="icon"></span> Angular JS Developers</a></li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="h-full flex items-center">
+                        <a href="#" class="nav-link text-gray-800">Portfolio</a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- CONTACT BUTTON -->
+            <a href="#" class="hidden lg:block bg-[#f72568] text-white
+                  px-[28px] py-[17px]
+                  text-[17px] font-bold
+                  hover:bg-[#e51658] shrink-0">
+                Contact us
+            </a>
+
+            <!-- MOBILE MENU -->
+            <button class="lg:hidden text-3xl text-gray-800">☰</button>
+
+        </div>
+    </header>
+
+    <!-- HERO SECTION  -->
+    <section class="min-h-[700px] bg-gradient-to-r from-[#493033] via-[#252721] to-[#252721] flex items-center justify-center text-white">
+        <div class="text-center max-w-[1050px] px-6 mx-auto">
+
+            <!-- Main Heading with word slider -->
+            <h1 class="font-extrabold text-[45px] md:text-[60px] lg:text-[66px] leading-[1.3]">
+                We're a Full Service
+                <span class="word-slider align-bottom">
+                    <ul class="word-slider__list animate-wordSlider text-[#f72568]">
+                        <li class="word-slider__word">Efficiency</li>
+                        <li class="word-slider__word">Reliable</li>
+                        <li class="word-slider__word">Secure</li>
+                        <!-- duplicate of the first word for a seamless loop -->
+                        <li class="word-slider__word">Efficiency</li>
+                    </ul>
+                </span>
+                <br>
+                Development Agency
+            </h1>
+
+            <!-- Sub Heading -->
+            <h2 class="mt-[55px] text-[#f72568] text-[19px] md:text-[20px] font-semibold">
+                Empowering Businesses with Cutting-Edge Web Technologies
+            </h2>
+
+            <!-- Description -->
+            <p class="mt-[62px] max-w-[850px] mx-auto text-[17px] md:text-[18px] leading-[1.55] text-gray-200">
+                A web design and development agency crafting seamless web
+                and software apps for startups, businesses, and large
+                enterprises to help them in building a strong online presence
+                and thrive in the digital age.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="mt-[53px]">
+                <a href="#" class="inline-block bg-[#f72568] text-white px-[70px] py-[18px] text-[17px] font-bold hover:bg-[#e51658]">
+                    Let's Talk
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!--  ABOUT / STATS SECTION -->
+    <section class="bg-white py-24">
+        <div class="max-w-[1500px] mx-auto px-6">
+
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                <!-- LEFT: TEXT -->
+                <div>
+                    <h2 class="text-[34px] md:text-[40px] font-extrabold leading-[1.3] text-[#252721]">
+                        <span class="text-[#f72568]">Empowering Digital Dreams:</span>
+                        Our Commitment to Crafting Exceptional Designs and Solutions for a Connected World.
+                    </h2>
+
+                    <p class="mt-8 text-[17px] leading-[1.9] text-gray-500">
+                        At our design and development agency, we are dedicated to empowering your
+                        digital dreams. Our mission is to create exceptional designs and innovative
+                        solutions that resonate with your audience, drive growth, and leave a lasting
+                        impact. We blend creativity and technology to build digital experiences that
+                        bridge the gap between vision and reality. We believe in collaboration, quality,
+                        and exceeding expectations. With us, you'll find a partner committed to
+                        transforming your ideas into digital success stories and helping you thrive in
+                        today's interconnected world.
+                    </p>
+
+                    <a href="#" class="inline-block mt-10 border-2 border-[#f72568] text-[#252721]
+                          font-bold px-10 py-4 hover:bg-[#f72568] hover:text-white transition-colors">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- RIGHT: STATS GRID -->
+                <div class="grid grid-cols-2 gap-6">
+
+                    <div class="border border-gray-200 rounded-md py-14 px-6 text-center">
+                        <p class="text-[42px] font-extrabold text-[#f72568]">60+</p>
+                        <p class="mt-3 text-[17px] text-[#252721] font-medium">Clients</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-md py-14 px-6 text-center">
+                        <p class="text-[42px] font-extrabold text-[#f72568]">6</p>
+                        <p class="mt-3 text-[17px] text-[#252721] font-medium">Years Experience</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-md py-14 px-6 text-center">
+                        <p class="text-[42px] font-extrabold text-[#f72568]">90+</p>
+                        <p class="mt-3 text-[17px] text-[#252721] font-medium">Completed Projects</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-md py-14 px-6 text-center">
+                        <p class="text-[42px] font-extrabold text-[#f72568]">3</p>
+                        <p class="mt-3 text-[17px] text-[#252721] font-medium">Achievements</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!--  MARQUEE LOGO SLIDER -->
+            <div class="mt-20 marquee-wrap pb-12" >
+                <div class="marquee-track">
+
+                    <!-- Set 1 -->
+                    <div class="marquee-item"><img src="./src/imgs/Farris_Design-fc72f2ef.png" alt="Client logo"></div>
+                    <div class="marquee-item"><img src="./src/imgs/ecom-e29085d7.png" alt="Client logo"></div>
+                    <div class="marquee-item"><img src="./src/imgs/healthcare-055b1dcc.png" alt="Client logo"></div>
+                    <div class="marquee-item"><img src="./src/imgs/download.png" alt="Client logo"></div>
+                    <div class="marquee-item"><img src="./src/imgs/CJS-8ac9abfb.png" alt="Client logo"></div>
+                    <div class="marquee-item"><img src="./src/imgs/cpay-0883817c.png" alt="Client logo"></div>
+
+                    <!-- Set 2 (duplicate, required for a seamless infinite loop) -->
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/download.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/download.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/ecom-e29085d7.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/Farris_Design-fc72f2ef.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/healthcare-055b1dcc.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/CJS-8ac9abfb.png" alt=""></div>
+                     <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/download.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/download.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/ecom-e29085d7.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/Farris_Design-fc72f2ef.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/healthcare-055b1dcc.png" alt=""></div>
+                    <div class="marquee-item" aria-hidden="true"><img src="./src/imgs/CJS-8ac9abfb.png" alt=""></div>
+                   
+
+                </div>
+
+            </div>
+
+        </div>
+    <!--block--> 
+    
+    <div class="relative ">
+        <img class="absolute inset-0  w-full h-full " src="./src/imgs/buildyourdream-4078f74d.png" alt="flex"
+        >
+    <div class="relative z-10 container w-[1170px] mx-auto py-[80px]">
+
+    <div class="flex items-center justify-between gap-10">
+
+        <!-- LEFT SIDE -->
+        <div class="w-[75%]">
+
+            <p class="text-4xl font-bold text-amber-50">
+                Let's Build Your Dream Website
+                <span class="text-pink-700">Together!</span>
+            </p>
+
+            <p class="mt-5 text-lg leading-9 text-white">
+                Whether you need a website redesign, development from scratch,
+                or any other web-related services, team WODWES got you covered.
+                Our experienced team of designers and developers will work
+                closely with you to create a website that truly represents
+                your vision and engages your target audience.
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="w-[25%] flex justify-end">
+
+            <a href="#"
+               class="border-2 border-[#f72568] px-20 py-5
+                      text-lg font-bold text-white
+                      hover:bg-[#f72568]">
+                Let's Talk
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+            
+    
+
+
+   
+    </section>
+
+    <!--  SERVICES GRID (hover-glow cards)  -->
+    <section class="bg-white py-24">
+        <div class="max-w-[1500px] mx-auto px-6">
+
+            <h2 class="text-[32px] md:text-[40px] font-extrabold leading-[1.3] text-[#252721]">
+                Web Design and Development
+                <span class="text-[#f72568]">Outsourcing Company</span>
+            </h2>
+
+            <p class="mt-6 max-w-[850px] text-[18px] leading-[1.7] text-gray-500">
+                Your Reliable Partner for Digital Excellence - Delivering Outstanding Web Solutions with Precision
+                and Expertise, On Time, Every Time.
+            </p>
+
+            <div class="mt-16 grid md:grid-cols-3 border-t border-l border-gray-100">
+
+                <!-- Card 1 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">Resource as a service</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Unlock unparalleled talent and expertise with our Resource-as-a-Service. Access
+                            top-notch designers and developers to enhance your projects and accelerate growth.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">Front-End Development</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Elevate user experiences with our Front-End Development expertise. Craft visually
+                            stunning, responsive, and intuitive interfaces that captivate and engage your audience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">Web Application Development</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Empower your business with our Web Application Development services. We
+                            turn ideas into robust, scalable, and user-friendly web solutions that drive success.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">Full-Stack Development</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Experience end-to-end digital excellence with our Full-Stack Development
+                            services. We seamlessly blend front-end finesse with back-end robustness to
+                            bring your vision to life.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">CMS Development</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Empower your online presence with our CMS Development. We build versatile
+                            and user-friendly content management systems tailored to streamline your
+                            digital content and operations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="service-card group border-r border-b border-gray-100 p-10">
+                    <div class="service-card__inner">
+                        <div class="service-icon">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                        </div>
+                        <h3 class="mt-6 text-[22px] font-bold text-[#252721]">DevOps</h3>
+                        <p class="mt-4 text-[16px] leading-[1.7] text-gray-500">
+                            Streamline development pipelines and enhance project efficiency with our
+                            DevOps solutions. Achieve seamless collaboration, rapid deployments, and
+                            optimal performance for your digital products.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+        <div class="relative ">
+        <img class="absolute inset-0  w-full h-full " src="./src/imgs/buildyourdream-4078f74d.png" alt="flex"
+        >
+    <div class="relative z-10 container w-[1170px] mx-auto py-[80px]">
+
+    <div class="flex items-center justify-between gap-10">
+
+        <!-- LEFT SIDE -->
+        <div class="w-[75%]">
+
+            <p class="text-3xl  font-bold text-amber-50">
+                Hire Remote & Project 
+                <span class="text-pink-700">Based Developers for Wodwes</span>
+            </p>
+
+            <p class="mt-5 text-lg leading-9 text-white">
+                Power up your projects with WODWES remote developers. Boost productivity and achieve exceptional results. Get started today to unlock your project's full potential!
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="w-[25%] flex justify-end">
+
+            <a href="#"
+               class="border-2 border-[#f72568] px-20 py-2
+                      text-lg font-bold text-white
+                      hover:bg-[#f72568]">
+                Get Started
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+    <!--  WHAT YOU GET (offset cards, black hover)  -->
+    <section class="bg-white py-24">
+        <div class="max-w-[1500px] mx-auto px-6">
+
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                <!-- LEFT: TEXT -->
+                <div>
+                    <h2 class="text-[34px] md:text-[42px] font-extrabold leading-[1.3] text-[#252721]">
+                        What you get with <span class="text-[#f72568]">WODWES</span>
+                        product and service design
+                    </h2>
+
+                    <p class="mt-8 text-[17px] leading-[1.9] text-gray-500">
+                        With WODWES product and service design, you get a transformative
+                        experience that marries innovation, aesthetics, and functionality. We craft
+                        solutions that resonate with your audience, fuel growth, and elevate your
+                        brand. Expect meticulous attention to detail, seamless user experiences, and
+                        a creative spark that sets you apart in today's competitive landscape. We're
+                        your partners in turning ideas into tangible success stories
+                    </p>
+
+                    <a href="#" class="inline-block mt-10 border-2 border-[#f72568] text-[#252721]
+                          font-bold px-10 py-4 hover:bg-[#f72568] hover:text-white transition-colors">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- RIGHT: OFFSET CARDS -->
+                <div class="grid grid-cols-2 gap-6">
+
+                    <!-- Left column: Product Design + Business Design stacked -->
+                    <div class="flex flex-col gap-6">
+
+                        <div class="offset-card">
+                            <div class="offset-card__inner">
+                                <svg class="w-10 h-10 offset-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                                <h3 class="mt-6 text-[20px] font-bold offset-card__title">Product Design</h3>
+                                <p class="mt-4 text-[15px] leading-[1.7] offset-card__text">
+                                    Elevate your product's appeal and functionality with our design expertise.
+                                    We create innovative and user-centric solutions that captivate and deliver
+                                    results.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="offset-card">
+                            <div class="offset-card__inner">
+                                <svg class="w-10 h-10 offset-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                                <h3 class="mt-6 text-[20px] font-bold offset-card__title">Business Design</h3>
+                                <p class="mt-4 text-[15px] leading-[1.7] offset-card__text">
+                                    Transform your business with our expert design services. We craft captivating
+                                    designs that drive success, leaving a lasting impact on your brand.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right column: Service Design, offset downward -->
+                    <div class="mt-16">
+                        <div class="offset-card">
+                            <div class="offset-card__inner">
+                                <svg class="w-10 h-10 offset-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+                                <h3 class="mt-6 text-[20px] font-bold offset-card__title">Service Design</h3>
+                                <p class="mt-4 text-[15px] leading-[1.7] offset-card__text">
+                                    Elevate user experiences with our service design expertise. We blend
+                                    creativity and strategy to craft seamless, user-centric solutions that
+                                    drive success.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const toggles = document.querySelectorAll('.nav-toggle');
+        const panels = document.querySelectorAll('.mega-panel');
+
+        function closeAll() {
+            panels.forEach(p => p.classList.remove('open'));
+            toggles.forEach(t => t.classList.remove('active'));
+        }
+
+        toggles.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const menu = btn.dataset.menu;
+                const panel = document.getElementById(menu + '-panel');
+                const isOpen = panel.classList.contains('open');
+                closeAll();
+                if (!isOpen) {
+                    panel.classList.add('open');
+                    btn.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', closeAll);
+    </script>
+
+<!-- NOW image -->  
+    <div class="relative ">
+        <img class="absolute inset-0  w-full h-full " src="./src/imgs/Banner-22ae39b2 (1).png" alt="flex"
+        >
+    <div class="relative z-10 container w-[1170px] mx-auto py-[80px]">
+
+    <div class="flex items-center justify-between gap-10">
+
+        <!-- LEFT SIDE -->
+        <div class="w-[75%]">
+
+            <p class="text-3xl font-bold text-amber-50">
+                Product we 
+                <span class="text-pink-700">develop!</span>
+            </p>
+
+            <p class="mt-5 text-sm leading-9 text-white">
+                Hire testers and QA experts to perform end-to-end testing of your existing product, website, or software solution. Give it a Try?
+
+            </p>
+            
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="w-[25%] flex justify-end">
+
+            <a href="#"
+               class="border-2 border-[#f72568] px-20 py-2
+                      text-lg font-bold text-white
+                      hover:bg-[#f72568]">
+                give it a try
+            </a>
+
+        </div>
+    </div>
+    <div class="flex items-center mt-12">
+        
+     <div class="w-[50%]">
+        <img src="./src/imgs/cvmakerhub-2467481a.png" alt="idk" class="w-full">
+
+     </div>
+    <div class="w-[50%] ">
+        <img src="./src/imgs/cvmakerhub2-cbfb7ecb.png" alt="idk" class="w-full">
+    </div>
+    </div>
+    </div>
+
+</div>
+
+</div>
+
+
+    <!--  TECHNOLOGIES WE USE  -->
+<section class="bg-white py-24">
+    <div class="max-w-[1500px] mx-auto px-6">
+
+        <h2 class="text-[32px] md:text-[40px] font-extrabold leading-[1.3] text-[#252721]">
+            <span class="text-[#f72568]">Technologies</span> We Use
+        </h2>
+
+        <p class="mt-6 max-w-[850px] text-[18px] leading-[1.7] text-gray-500">
+            We leverage cutting-edge technologies to create innovative solutions, ensuring your digital
+            projects remain at the forefront of industry standards.
+        </p>
+
+        <!-- TABS -->
+        <div class="mt-16 flex  justify-center flex-wrap gap-x-16 gap-y-4">
+            <button class="tech-tab-btn active" data-tab="frontend">Frontend Technologies</button>
+            <button class="tech-tab-btn" data-tab="backend">Back-end technologies</button>
+            <button class="tech-tab-btn" data-tab="cms">CMS technologies</button>
+        </div>
+
+        <!-- PANELS -->
+        <div class="mt-16">
+
+            <!-- Frontend -->
+            <div id="tech-panel-frontend" class="tech-panel grid grid-cols-4 gap-x-10 gap-y-14">
+                <div class="tech-icon"><img src="./src/imgs/tech-react.png" alt="React"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-vue.png" alt="Vue.js"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-angular.png" alt="Angular"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-nextjs.png" alt="Next.js"></div>
+
+                <div class="tech-icon"><img src="./src/imgs/tech-javascript.png" alt="JavaScript"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-wordpress.png" alt="WordPress"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-shopify.png" alt="Shopify"></div>
+            </div>
+
+            <!-- Back-end -->
+            <div id="tech-panel-backend" class="tech-panel hidden grid grid-cols-4 gap-x-10 gap-y-14">
+                <div class="tech-icon"><img src="./src/imgs/tech-node.png" alt="Node.js"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-laravel.png" alt="Laravel"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-php.png" alt="PHP"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-mongodb.png" alt="MongoDB"></div>
+
+                <div class="tech-icon"><img src="./src/imgs/tech-firebase.png" alt="Firebase"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-codeigniter.png" alt="CodeIgniter"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-angular2.png" alt="Angular"></div>
+            </div>
+
+            <!-- CMS -->
+            <div id="tech-panel-cms" class="tech-panel hidden grid grid-cols-4 gap-x-10 gap-y-14">
+                <div class="tech-icon"><img src="./src/imgs/tech-wordpress2.png" alt="WordPress"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-magento.png" alt="Magento"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-drupal.png" alt="Drupal"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-bigcommerce.png" alt="BigCommerce"></div>
+
+                <div class="tech-icon"><img src="./src/imgs/tech-joomla.png" alt="Joomla"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-woocommerce.png" alt="WooCommerce"></div>
+                <div class="tech-icon"><img src="./src/imgs/tech-shopify2.png" alt="Shopify"></div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .tech-tab-btn {
+        font-size: 20px;
+        font-weight: 700;
+        color: #252721;
+        padding-bottom: 8px;
+        border-bottom: 2px solid transparent;
+        transition: color .2s ease, border-color .2s ease;
+        cursor: pointer;
+    }
+    .tech-tab-btn.active {
+        color: #f72568;
+        border-bottom-color: #f72568;
+    }
+    .tech-icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    .tech-icon img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+</style>
+
+<script>
+    const techTabBtns = document.querySelectorAll('.tech-tab-btn');
+    const techPanels = document.querySelectorAll('.tech-panel');
+
+    techTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+
+            techTabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            techPanels.forEach(p => p.classList.add('hidden'));
+            document.getElementById('tech-panel-' + tab).classList.remove('hidden');
+        });
+    });
+</script>
+<!-- NOW image -->  
+    <div class="relative ">
+        <img class="absolute inset-0  w-full h-full " src="./src/imgs/chooseusbg-1b15bf14 (1).png" alt="flex"
+        >
+    <div class="relative z-10 container w-[1170px] mx-auto py-[80px]">
+
+    <div class="flex items-center justify-between gap-10">
+
+        <!-- LEFT SIDE -->
+        <div class="w-[50%]">
+
+            <p class="text-4xl font-bold text-amber-50">
+               Why Choose
+                <span class="text-pink-700">WODWES</span>for Website Design and Development Services?
+            </p>
+
+            <p class="mt-5 text-sm leading-9 text-white">
+                We’re not a typical development agency — We’re
+your technology partner striving
+to achieve your specific goals.
+
+            </p>
+            
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="w-[50%]">
+        <div>
+            <p class="text-4xl font-bold text-amber-50">
+               Pool of Experience and Expertise
+                
+            </p>
+
+            <p class="mt-5 text-sm leading-9 text-white">
+                With a diverse team of professionals with expertise in various areas of web development, including front-end and back-end development, database design, user interface design, and e-commerce solutions, we can handle all aspects of your web development project efficiently and effectively.
+            </p>
+            
+        </div>
+        <div>
+            <p class=" mt-10 text-4xl font-bold text-amber-50">
+              Transparency and Quality
+                
+            </p>
+
+            <p class="mt-5 text-sm leading-9 text-white">
+                We have an in-house rigorous quality assurance process in place to ensure that our development solutions are of the highest quality. We conduct thorough testing and debugging to identify and fix any issues before delivering the final product to you.
+            </p>
+            
+        </div>
+        <div >
+            <p class=" mt-10 text-4xl font-bold text-amber-50">
+               Flexible Hiring Models
+                
+            </p>
+
+            <p class="mt-5 text-sm leading-9 text-white">
+                We have flexible hiring models for our partners. Whether you need to hire on an hourly basis, a project basis, or a dedicated team for a project, team WODWES got you covered with the flexibility and efficiency.
+            </p>
+            
+        </div>
+
+        </div>
+        </div>
+    </div>
+    </div>
+
+
+<!--now  DEVELOPMENT PARTNER -->
+  
+       
+    
+         <!--  YOUR DEVELOPMENT PARTNER  -->
+<section class="bg-white py-24">
+    <div class="max-w-[1500px] mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+
+            <!-- LEFT: IMAGE -->
+            <div class="w-full lg:w-1/2">
+                <img class="w-full h-auto object-cover"
+                     src="./src/imgs/YourDevelopmentPartner-9a89547a (1).png"
+                     alt="Team working together">
+            </div>
+
+            <!-- RIGHT: TEXT -->
+            <div class="w-full lg:w-1/2">
+
+                <!-- Block 1 -->
+                <div>
+                    <p class="text-[32px] font-extrabold text-[#252721]">
+                        Your Development <span class="text-[#f72568]">Partner!</span>
+                    </p>
+
+                    <p class="mt-5 text-[16px] leading-[1.9] text-gray-600">
+                        We love hearing about how our work has helped businesses succeed and how
+                        WODWES became their go-to development team. Don't just take our word for it -
+                        read what our satisfied clients have to say!
+                    </p>
+                </div>
+
+                <!-- Block 2 -->
+                <div class="mt-10">
+                    <svg class="w-9 h-9 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+
+                    <p class="mt-4 text-[24px] font-extrabold text-[#252721] leading-[1.4]">
+                        Developing feature-enriched web and software solutions for businesses
+                    </p>
+
+                    <p class="mt-5 text-[16px] leading-[1.9] text-gray-600">
+                        At WODWES, we understand that technology is constantly evolving, and we're
+                        committed to staying ahead of the curve. Whether you need a simple website or
+                        a complex web application, we have the expertise and experience to deliver
+                        innovative solutions that help you achieve your business goals.
+                    </p>
+                </div>
+
+                <!-- Block 3 (pink highlight) -->
+                <div class="mt-10">
+                    <svg class="w-9 h-9 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M6 8h8M6 11h8M6 14h5"/><circle cx="18" cy="17" r="3.2"/><path d="M18 15.5v3M16.5 17h3"/></svg>
+
+                    <p class="mt-4 text-[24px] font-extrabold text-[#252721] leading-[1.6] inline highlight-pink">
+                        Tailored development solutions to meet your business needs!
+                    </p>
+
+                    <p class="mt-3 text-[16px] leading-[1.9] text-[#252721] inline highlight-pink">
+                        Team WODWES believes that every business is unique, and that's why we offer
+                        tailored development solutions to meet your specific needs. We work closely with
+                        our clients to identify their unique business requirements and develop customized
+                        solutions that help them achieve their goals.
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="#" class="inline-block mt-10 border-2 border-[#f72568] text-[#252721]
+                      font-bold px-10 py-4 hover:bg-[#f72568] hover:text-white transition-colors">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!--  GET IN TOUCH (contact form) -->
+<section class="w-full">
+    <div class="flex flex-col lg:flex-row">
+
+        <!-- LEFT: 40% -->
+        <div class="w-full lg:w-[40%] px-6 lg:pl-24 lg:pr-16 py-16 flex flex-col justify-center">
+            <h2 class="text-[40px] md:text-[48px] font-extrabold text-[#252721] leading-[1.2]">
+                Get in Touch
+            </h2>
+
+            <p class="mt-6 text-[17px] leading-[1.8] text-gray-600 max-w-[420px]">
+                We love hearing about how our work has helped
+                businesses succeed and how WODWES became their
+                go-to development team.
+            </p>
+        </div>
+
+        <!-- RIGHT: 60% (dark, rounded corners) -->
+        <div class="w-full lg:w-[60%] bg-[#1a1a1a] rounded-3xl px-6 lg:px-20 pt-16 pb-12 my-6 mr-6">
+            <form class="max-w-[950px] mx-auto">
+
+                <!-- Name -->
+                <div>
+                    <input type="text" placeholder="Enter you name"
+                        class="contact-input w-full">
+                </div>
+
+                <!-- Email + Phone -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
+                    <input type="email" placeholder="Email" class="contact-input w-full">
+                    <input type="tel" placeholder="Phone Number" class="contact-input w-full">
+                </div>
+
+                <!-- Message -->
+                <div class="mt-8">
+                    <textarea rows="6" placeholder="Your message here..."
+                        class="contact-textarea w-full"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                    class="inline-block mt-8 border-2 border-[#f72568] text-white
+                           font-bold px-10 py-4 hover:bg-[#f72568] transition-colors">
+                    Get Started
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .contact-input {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #4b4b4b;
+        color: #fff;
+        font-size: 17px;
+        padding: 10px 0;
+        outline: none;
+        transition: border-color .2s ease;
+    }
+    .contact-input::placeholder { color: #8a8a8a; }
+    .contact-input:focus { border-bottom-color: #f72568; }
+
+    .contact-textarea {
+        background: transparent;
+        border: 1px solid #4b4b4b;
+        color: #fff;
+        font-size: 17px;
+        padding: 18px;
+        outline: none;
+        resize: vertical;
+        transition: border-color .2s ease;
+    }
+    .contact-textarea::placeholder { color: #8a8a8a; }
+    .contact-textarea:focus { border-color: #f72568; }
+</style>
+
+<style>
+    .contact-input {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #4b4b4b;
+        color: #fff;
+        font-size: 17px;
+        padding: 10px 0;
+        outline: none;
+        transition: border-color .2s ease;
+    }
+    .contact-input::placeholder { color: #8a8a8a; }
+    .contact-input:focus { border-bottom-color: #f72568; }
+
+    .contact-textarea {
+        border:round;
+        background: transparent;
+        border: 1px solid #4b4b4b;
+        color: #fff;
+        font-size: 17px;
+        padding: 18px;
+        outline: none;
+        resize: vertical;
+        transition: border-color .2s ease;
+    }
+    .contact-textarea::placeholder { color: #8a8a8a; }
+    .contact-textarea:focus { border-color: #f72568; }
+</style>
+
+<!-- FAQ SECTION  -->
+<section class="bg-white py-24">
+    <div class="max-w-[1500px] mx-auto px-6">
+
+        <h2 class="text-[32px] md:text-[40px] font-extrabold text-[#252721]">
+            Frequently Asked <span class="text-[#f72568]">Questions!</span>
+        </h2>
+
+        <p class="mt-4 text-[18px] text-gray-500">
+            We love hearing about how our work has helped businesses succeed and how WODWES became
+        </p>
+
+       <div class="mt-14 pl-0 md:pl-40 pr-0 md:pr-16">
+
+            <!-- FAQ ITEM 1 -->
+            <div class="faq-item border-b border-gray-200 py-6">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-6 text-left">
+                    <span class="text-[16px] md:text-[17px] font-bold text-[#252721]">What is Wodwes?</span>
+                    <span class="faq-plus text-[#f72568] text-2xl leading-none shrink-0 hidden">+</span>
+                    <span class="faq-minus text-[#f72568] text-2xl leading-none shrink-0">−</span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <p class="text-[15px] leading-[1.8] text-gray-500">
+                        WODWES (Women-Driven Web Solutions) is a well-recognized US-based agency offering a wide range of services including
+                        website design and development, CMS development, ERP development, custom Ecommerce development, and UI/UX design.
+                        We house a professional team of designers, developers, consultants, and engineers, who are dedicatedly available to help
+                        businesses in achieving digital goals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ ITEM 2 -->
+            <div class="faq-item border-b border-gray-200 py-6">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-6 text-left">
+                    <span class="text-[16px] md:text-[17px] font-bold text-[#252721]">How long does it take to develop a website or web application?</span>
+                    <span class="faq-plus text-[#f72568] text-2xl leading-none shrink-0">+</span>
+                    <span class="faq-minus text-[#f72568] text-2xl leading-none shrink-0 hidden">−</span>
+                </button>
+                <div class="faq-answer mt-4 hidden">
+                    <p class="text-[15px] leading-[1.8] text-gray-500">
+                        The timeline depends on the scope and complexity of the project. A simple website may take a few weeks, while a complex web application can take a few months.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ ITEM 3 -->
+            <div class="faq-item border-b border-gray-200 py-6">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-6 text-left">
+                    <span class="text-[16px] md:text-[17px] font-bold text-[#252721]">What programming languages and frameworks do you use?</span>
+                    <span class="faq-plus text-[#f72568] text-2xl leading-none shrink-0">+</span>
+                    <span class="faq-minus text-[#f72568] text-2xl leading-none shrink-0 hidden">−</span>
+                </button>
+                <div class="faq-answer mt-4 hidden">
+                    <p class="text-[15px] leading-[1.8] text-gray-500">
+                        We work with React, Vue, Angular, Node.js, Laravel, PHP, and more, choosing the best stack for each project's needs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ ITEM 4 -->
+             
+            <div class="faq-item border-b border-gray-200 py-6">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-6 text-left">
+                    <span class="text-[16px] md:text-[17px] font-bold text-[#252721]">Do you provide website hosting and maintenance services?</span>
+                    <span class="faq-plus text-[#f72568] text-2xl leading-none shrink-0">+</span>
+                    <span class="faq-minus text-[#f72568] text-2xl leading-none shrink-0 hidden">−</span>
+                </button>
+                <div class="faq-answer mt-4 hidden">
+                    <p class="text-[15px] leading-[1.8] text-gray-500">
+                        Yes, we offer ongoing hosting, support, and maintenance packages to keep your website running smoothly after launch.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ ITEM 5 -->
+            <div class="faq-item border-b border-gray-200 py-6">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-6 text-left">
+                    <span class="text-[16px] md:text-[17px] font-bold text-[#252721]">What is your web development process?</span>
+                    <span class="faq-plus text-[#f72568] text-2xl leading-none shrink-0">+</span>
+                    <span class="faq-minus text-[#f72568] text-2xl leading-none shrink-0 hidden">−</span>
+                </button>
+                <div class="faq-answer mt-4 hidden">
+                    <p class="text-[15px] leading-[1.8] text-gray-500">
+                        We follow discovery, design, development, testing, and deployment phases, keeping you involved and updated at every step.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--  FOOTER  -->
+<footer class="bg-[#1a1a1a] pt-20 pb-8">
+    <div class="max-w-[1500px] mx-auto px-6">
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-10">
+
+            <!-- SERVICES COL 1 -->
+            <div>
+                <h3 class="text-[#f72568] font-bold text-[18px] mb-6">Services</h3>
+                <ul class="space-y-4 text-[15px] text-gray-300">
+                    <li><a href="#" class="hover:text-[#f72568]">Laravel E-commerce Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">PHP E-commerce Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">WordPress E-commerce Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Shopify Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">React Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Vue.js Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Angular Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">PHP Software Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">CodeIgniter Software Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Laravel Software Development</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES COL 2 -->
+            <div class="mt-11">
+                <ul class="space-y-4 text-[15px] text-gray-300">
+                    <li><a href="#" class="hover:text-[#f72568]">MERN Software Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">WordPress Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Magento Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Drupal Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">BigCommerce Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Joomla Development</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Social Media Creatives</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Website UI/UX</a></li>
+                    <li><a href="#" class="hover:text-[#f72568]">Mobile App UI/UX</a></li>
+                </ul>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+                <h3 class="text-[#f72568] font-bold text-[18px] mb-6">Quick Links</h3>
+                <ul class="space-y-4 text-[15px] text-gray-300">
+                    <li><a href="#" class="hover:text-[#f72568]">Contact US</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT US -->
+            <div>
+                <h3 class="text-[#f72568] font-bold text-[18px] mb-6">Contact US</h3>
+                <ul class="space-y-4 text-[15px] text-gray-300">
+                    <li><a href="mailto:info@wodwes.com" class="hover:text-[#f72568]">Info@wodwes.com</a></li>
+                    <li><a href="mailto:sales@wodwes.com" class="hover:text-[#f72568]">sales@wodwes.com</a></li>
+                    <li><a href="tel:+19170003956" class="hover:text-[#f72568]">+1 917 000 3956</a></li>
+                </ul>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div>
+                <h3 class="text-[#f72568] font-bold text-[18px] mb-6">NEWSLETTER</h3>
+
+                <input type="email" placeholder="Enter your email address"
+                    class="w-full bg-white text-gray-500 text-[15px] px-4 py-3 outline-none">
+
+                <button type="submit"
+                    class="w-full mt-4 bg-[#f72568] hover:bg-[#e51658] text-white font-bold py-3 transition-colors">
+                    Get Started
+                </button>
+
+                <h3 class="text-[#f72568] font-bold text-[16px] mt-10 mb-4">Follow Us</h3>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center text-white hover:bg-[#f72568] hover:border-[#f72568] transition-colors">
+                        <i class="fa-brands fa-facebook-f text-[15px]"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center text-white hover:bg-[#f72568] hover:border-[#f72568] transition-colors">
+                        <i class="fa-brands fa-linkedin-in text-[15px]"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="mt-16 pt-6 border-t border-gray-700 text-center text-[14px] text-gray-400">
+            © Copyright 2023 All right reserved by Wodwes
+        </div>
+
+    </div>
+</footer>
+       
+     </div>
+        
+    </div>
+    
+    </div>
+
+</div>        
+        
+</body>
+</html>
